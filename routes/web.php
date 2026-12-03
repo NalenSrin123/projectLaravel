@@ -12,6 +12,7 @@ use App\Http\Controllers\frontend\productController as FrontendProductController
 use App\Http\Controllers\frontend\shopController;
 use App\Http\Controllers\frontend\userController as FrontendUserController;
 use App\Http\Controllers\frontend\SandboxPaymentController;
+use App\Http\Controllers\Backend\PaymentTransactionController;
 use App\Models\Shopping;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,8 @@ Route::controller(userController::class)->group(function(){
 
 });
 Route::middleware(['auth', 'admin'])->group(function(){
+    Route::get('/admin/payment-transactions', [PaymentTransactionController::class, 'index'])->name('admin.payments.index');
+    Route::post('/admin/payment-transactions/{order}/refresh', [PaymentTransactionController::class, 'refresh'])->name('admin.payments.refresh');
     Route::get('/admin',function(){
         return view('Backend.master');
     });

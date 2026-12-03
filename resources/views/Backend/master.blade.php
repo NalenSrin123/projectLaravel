@@ -128,6 +128,12 @@
             </li>
 
             <!-- Layouts -->
+            <li class="menu-item {{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">
+              <a href="{{ route('admin.payments.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-credit-card"></i>
+                <div>Payment Transactions</div>
+              </a>
+            </li>
             <li class="menu-item">
               <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-bolt-circle"></i>
