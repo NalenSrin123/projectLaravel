@@ -160,14 +160,7 @@ background-color: #4285f4;
                       <div class="d-flex flex-wrap align-items-center gap-2">
 
                         <p class="fw-bold mb-0 me-5 pe-3">Sale Price : $ {{$product->sale_price}}</p>
-                        <form action="" method="POST">
-                            @csrf
-                            <div class="def-number-input number-input safari_only">
-                                <button type="button" onclick="changeQuantity(this, -1)" class="minus"></button>
-                                <input class="quantity fw-bold text-black" min="1" name="quantity" value="{{$quantity}}" type="number">
-                                <button type="button" onclick="changeQuantity(this, 1)" class="plus"></button>
-                            </div>
-                        </form>
+                        <p class="mb-0">Choose quantity in the payment section.</p>
                       </div>
                     </div>
                   </div>
@@ -182,8 +175,8 @@ background-color: #4285f4;
                     <p class="fw-bold">$ {{$discountAmount}}</p>
                   </div>
                   <div class="d-flex justify-content-between p-2 mb-2" style="background-color: #e1f5fe;">
-                    <h5 class="fw-bold mb-0">Total:</h5>
-                    <h5 class="fw-bold mb-0">$ {{$totalPayment}}</h5>
+                    <h5 class="fw-bold mb-0">Unit price:</h5>
+                    <h5 class="fw-bold mb-0">$ {{$product->sale_price}}</h5>
                   </div>
 
                 </div>
@@ -193,11 +186,12 @@ background-color: #4285f4;
 
                   <form action="{{route('buy-product-submit',$product->id)}}" class="mb-5" method="post">
                     @csrf
-                    <div class="d-flex justify-content-center">
-                        <img src="{{ asset('code.jpg') }}" alt="Payment QR code" class="img-fluid" style="max-width: 200px;">
-                    </div>
+                    <p class="text-center">Pay with NL Bank sandbox virtual money.</p>
+                    @if ($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
+                    <label for="quantity" class="form-label">Quantity</label>
+                    <input id="quantity" class="form-control" name="quantity" type="number" min="1" max="100" value="{{ old('quantity', $quantity) }}" required>
 
-                    <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg d-block mx-auto mt-5">Buy now</button>
+                    <button type="submit" class="btn btn-primary btn-lg d-block mx-auto mt-5">Continue to sandbox payment</button>
 
                     <h5 class="fw-bold mt-4 text-center">
                       <a href="{{route('product',$product->id)}}"><i class="fas fa-angle-left me-2 "></i>Back to shopping</a>

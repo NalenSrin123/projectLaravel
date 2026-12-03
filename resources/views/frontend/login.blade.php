@@ -58,6 +58,7 @@
                       class="form-control"
                       id="email"
                       name="name_email"
+                      value="{{ old('name_email') }}"
                       placeholder="Enter your email or username"
                       autofocus
                     />

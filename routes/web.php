@@ -11,6 +11,7 @@ use App\Http\Controllers\frontend\newsController as FrontendNewsController;
 use App\Http\Controllers\frontend\productController as FrontendProductController;
 use App\Http\Controllers\frontend\shopController;
 use App\Http\Controllers\frontend\userController as FrontendUserController;
+use App\Http\Controllers\frontend\SandboxPaymentController;
 use App\Models\Shopping;
 use Illuminate\Support\Facades\Route;
 
@@ -90,10 +91,14 @@ Route::controller(FrontendProductController::class)->group(function(){
 
     Route::get('/product/{product}','product')->name('product');
     Route::get('/buy-product/{product}','buyProduct')->name('buy-product');
-    Route::post('/buy-product-submit/{product}','buyProductSubmit')->name('buy-product-submit');
 
     Route::get('/search-product','searchProduct')->name('search-product');
 });
+Route::post('/buy-product-submit/{product}', [SandboxPaymentController::class, 'create'])->name('buy-product-submit');
+Route::get('/sandbox-orders', [SandboxPaymentController::class, 'index'])->name('sandbox-orders.index');
+Route::get('/sandbox-orders/{order}', [SandboxPaymentController::class, 'show'])->name('sandbox-orders.show');
+Route::post('/sandbox-orders/{order}/retry', [SandboxPaymentController::class, 'retry'])->name('sandbox-orders.retry');
+Route::get('/sandbox-orders/{order}/status', [SandboxPaymentController::class, 'status'])->middleware('throttle:60,1')->name('sandbox-orders.status');
 Route::controller(FrontendNewsController::class)->group(function(){
     Route::get('/get-news','getAllNews')->name('get-news');
     Route::get('/news-detail/{news}','newDetail')->name('news-detail');

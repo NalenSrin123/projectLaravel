@@ -15,10 +15,10 @@ class userController extends Controller
     }
     public function FrontendRegisterSubmit(Request $request){
         $request->validate([
-            'name'=>'required|string',
-            'email'=>'required|regex:/(.+)@(.+)\.(.+)/i',
-            'password'=>'required|min:6|regex:/^.*(?=.{3,})(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[\d\x])(?=.*[!$#%@]).*$/',
-            'profile'=>'required'
+            'name'=>'required|string|max:255|unique:users,name',
+            'email'=>'required|email|max:255|unique:users,email',
+            'password'=>'required|min:6|regex:/^(?=.*[a-zA-Z])(?=.*\d)(?=.*[!$#%@]).+$/',
+            'profile'=>'required|image|max:2048'
         ]);
     $input=$request->all();
         if($filename=$request->file('profile')){
@@ -29,7 +29,7 @@ class userController extends Controller
         $res=User::create($input);
         $res->save();
         if($res){
-            return redirect('/frontend-login');
+            return redirect('/frontend-login')->with('message', 'Registration successful. Please sign in.');
         }
     }
     public function FrontendLogin(){
@@ -40,13 +40,14 @@ class userController extends Controller
             'name_email'=>'required',
             'password'=>'required'
         ]);
-        if (Auth::attempt(['name' => $request->name_email, 'password' => $request->password])
-            || Auth::attempt(['email' => $request->name_email, 'password' => $request->password])) {
+        if (Auth::attempt(['name' => $request->name_email, 'password' => $request->password], $request->boolean('remember'))
+            || Auth::attempt(['email' => $request->name_email, 'password' => $request->password], $request->boolean('remember'))) {
+            $request->session()->regenerate();
             return Auth::user()->role === 'admin'
                 ? redirect('/admin')
                 : redirect()->route('getall');
         } else {
-            return redirect('/frontend-login');
+            return back()->withErrors(['name_email' => 'Invalid username or email and password.'])->onlyInput('name_email');
         }
     }
 

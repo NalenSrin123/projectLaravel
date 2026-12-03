@@ -35,6 +35,17 @@
   <body>
     <!-- Content -->
 
+    @if ($errors->any())
+      <div class="container mt-3" role="alert">
+        <div class="alert alert-danger">
+          <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      </div>
+    @endif
     @yield('content')
 
     <!-- / Content -->

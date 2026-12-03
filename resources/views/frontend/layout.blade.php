@@ -46,6 +46,7 @@
                         </button>
                     </form>
                     @auth
+                        <a href="{{ route('sandbox-orders.index') }}" class="btn btn-outline-primary">MY ORDERS</a>
                         <form action="{{ route('frontend-logout') }}" method="POST">
                             @csrf
                             <button type="submit" class="btn btn-outline-primary">LOGOUT</button>
