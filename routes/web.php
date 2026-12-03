@@ -12,6 +12,7 @@ use App\Http\Controllers\frontend\productController as FrontendProductController
 use App\Http\Controllers\frontend\shopController;
 use App\Http\Controllers\frontend\userController as FrontendUserController;
 use App\Http\Controllers\frontend\SandboxPaymentController;
+use App\Http\Controllers\frontend\CartController;
 use App\Http\Controllers\Backend\PaymentTransactionController;
 use App\Models\Shopping;
 use Illuminate\Support\Facades\Route;
@@ -98,6 +99,11 @@ Route::controller(FrontendProductController::class)->group(function(){
     Route::get('/search-product','searchProduct')->name('search-product');
 });
 Route::post('/buy-product-submit/{product}', [SandboxPaymentController::class, 'create'])->name('buy-product-submit');
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/{product}', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/{product}/update', [CartController::class, 'update'])->name('cart.update');
+Route::post('/cart/{product}/remove', [CartController::class, 'remove'])->name('cart.remove');
+Route::post('/cart-checkout', [CartController::class, 'checkout'])->name('cart.checkout');
 Route::get('/sandbox-orders', [SandboxPaymentController::class, 'index'])->name('sandbox-orders.index');
 Route::get('/sandbox-orders/{order}', [SandboxPaymentController::class, 'show'])->name('sandbox-orders.show');
 Route::post('/sandbox-orders/{order}/retry', [SandboxPaymentController::class, 'retry'])->name('sandbox-orders.retry');

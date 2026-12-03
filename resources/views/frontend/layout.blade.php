@@ -45,6 +45,7 @@
                             "></div>
                         </button>
                     </form>
+                    <a href="{{ route('cart.index') }}" class="btn btn-outline-primary">CART</a>
                     @auth
                         <a href="{{ route('sandbox-orders.index') }}" class="btn btn-outline-primary">MY ORDERS</a>
                         <form action="{{ route('frontend-logout') }}" method="POST">

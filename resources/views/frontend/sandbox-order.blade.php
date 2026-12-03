@@ -4,7 +4,11 @@
 <main class="container py-5" style="min-height:60vh;max-width:700px">
   <div class="alert alert-warning">Sandbox payment · virtual money only</div>
   <h1>Your order</h1>
-  <p>{{ $order->product_name }} × {{ $order->quantity }}</p>
+  @forelse($order->items as $item)
+    <p>{{ $item->product_name }} × {{ $item->quantity }} · ${{ number_format($item->unit_amount_minor * $item->quantity / 100, 2) }}</p>
+  @empty
+    <p>{{ $order->product_name }} × {{ $order->quantity }}</p>
+  @endforelse
   <p>Total: <strong>${{ number_format($order->amount_minor / 100, 2) }}</strong></p>
   <p>Order reference: {{ $order->id }}</p>
   <p id="payment-status" role="status">Payment status: {{ $order->status }}</p>

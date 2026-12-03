@@ -192,6 +192,7 @@ background-color: #4285f4;
                     <input id="quantity" class="form-control" name="quantity" type="number" min="1" max="100" value="{{ old('quantity', $quantity) }}" required>
 
                     <button type="submit" class="btn btn-primary btn-lg d-block mx-auto mt-5">Continue to sandbox payment</button>
+                    <button type="submit" formaction="{{ route('cart.add', $product->id) }}" class="btn btn-outline-primary d-block mx-auto mt-3">Add to cart</button>
 
                     <h5 class="fw-bold mt-4 text-center">
                       <a href="{{route('product',$product->id)}}"><i class="fas fa-angle-left me-2 "></i>Back to shopping</a>
