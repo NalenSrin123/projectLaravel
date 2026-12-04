@@ -1,0 +1,25 @@
+name: Render Keep Alive
+
+'on':
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the store on Render
+        env:
+          RENDER_APP_URL: ${{ vars.RENDER_APP_URL }}
+        run: |
+          set -o pipefail
+          if [[ "$RENDER_APP_URL" != https://* ]]; then
+            echo "Set the RENDER_APP_URL repository variable to the store's HTTPS URL."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 90 "${RENDER_APP_URL%/}/api/health" |
+            jq -e '.status == "ok"'
