@@ -23,8 +23,14 @@ class SandboxPaymentController extends Controller
 
     public function create(Request $request, Product $product, NlBankGateway $gateway)
     {
-        if (! $request->user()) return redirect()->route('frontend-login')->with('message', 'Sign in before paying.');
         $data = $request->validate(['quantity' => ['required', 'integer', 'min:1', 'max:100']]);
+        if (! $request->user()) {
+            $request->session()->put('url.intended', route('buy-product', [
+                'product' => $product,
+                'quantity' => $data['quantity'],
+            ]));
+            return redirect()->route('frontend-login')->with('message', 'Sign in before paying.');
+        }
         if ($product->qty < $data['quantity']) return back()->withErrors(['quantity' => 'The requested quantity is unavailable.'])->withInput();
         // Products currently store floating point prices; normalize the saved price to cents.
         $price = number_format((float) $product->sale_price, 2, '.', '');

@@ -43,9 +43,7 @@ class userController extends Controller
         if (Auth::attempt(['name' => $request->name_email, 'password' => $request->password], $request->boolean('remember'))
             || Auth::attempt(['email' => $request->name_email, 'password' => $request->password], $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return Auth::user()->role === 'admin'
-                ? redirect('/admin')
-                : redirect()->route('getall');
+            return redirect()->intended(Auth::user()->role === 'admin' ? url('/admin') : route('getall'));
         } else {
             return back()->withErrors(['name_email' => 'Invalid username or email and password.'])->onlyInput('name_email');
         }

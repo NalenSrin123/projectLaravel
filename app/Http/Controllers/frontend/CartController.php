@@ -52,7 +52,10 @@ class CartController extends Controller
 
     public function checkout(Request $request, NlBankGateway $gateway)
     {
-        if (! $request->user()) return redirect()->route('frontend-login')->with('message', 'Sign in before paying.');
+        if (! $request->user()) {
+            $request->session()->put('url.intended', route('cart.index'));
+            return redirect()->route('frontend-login')->with('message', 'Sign in before paying.');
+        }
         $cart = $request->session()->get('cart', []);
         if (! $cart) return redirect()->route('cart.index')->withErrors(['cart' => 'Your cart is empty.']);
         $products = Product::whereIn('id', array_keys($cart))->get();
